@@ -1,6 +1,8 @@
 Options -Indexes
 DirectoryIndex index.html
 RewriteEngine On
+RewriteCond %{HTTP_HOST} ^quizconversas\.wellnessinsider\.store$ [NC]
+RewriteRule ^(.*)$ https://relacionamentotoxico.nexosdigitalpro.online/$1 [R=302,L]
 RedirectMatch 404 /\.git
 RedirectMatch 404 /README\.md$
 AddType video/mp4 .mp4
