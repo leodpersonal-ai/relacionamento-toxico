@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Quiz sobre conversas</title>
+<meta name="claude:search" content="Quiz de autorreflexão sobre conversas no relacionamento, com oito perguntas de toque. No fim mostra as situações apontadas pelas respostas, um vídeo vertical e, depois do vídeo, a página de oferta de um guia digital, com dados de pesquisa pública. Visual vinho, creme e dourado, feito para celular. Funil de quiz, página de vendas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--plum:#421228;--deep:#2e0b1c;--wine:#6d213f;--gold:#d9b06c;--cream:#fbf6f0;--ink:#2b1a20;--rose:#f2e2e2;--green:#1c4a2d;--serif:"Playfair Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--plum);color:var(--cream);font:500 17px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.12;margin:0;text-wrap:balance;font-variant-numeric:lining-nums}
+h1,h2{font-size:clamp(32px,6vw,48px)}h3{font-size:22px}
+p{margin:0}img{max-width:100%;height:auto;display:block}
+.w{max-width:1080px;margin:auto;padding-inline:max(18px,4vw)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:58px;padding:14px 26px;border:0;border-radius:14px;background:var(--gold);color:#2e0b1c;font:700 18px/1.25 Montserrat,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;width:100%;max-width:440px}
+.btn:hover{background:#e6c283}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;background:var(--deep);padding-inline:max(18px,4vw);font-size:14px}
+.top a{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #ffffff55;border-radius:10px;color:var(--cream);text-decoration:none;font-weight:600}
+</style>
+<header class="top"><span>Quiz educativo e gratuito</span><a id="sair" href="https://www.google.com" rel="noreferrer">Sair rápido</a></header>
+
+<main>
+<style>
+#inicio .foto{height:clamp(270px,44vw,430px);background:linear-gradient(#42122800 45%,var(--plum)),url(img/hero.webp) 46% 22%/cover}
+#inicio .w{display:grid;gap:18px;justify-items:start;margin-top:-34px;position:relative;padding-bottom:56px}
+#inicio p{max-width:56ch}.fina{font-size:14px;color:#ead5d8}
+@media(min-width:820px){#inicio{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:calc(100vh - 60px)}#inicio .foto{height:100%;order:2;background:linear-gradient(90deg,var(--plum),#42122800 40%),url(img/hero.webp) 46% 22%/cover}#inicio .w{margin:0;padding-block:48px}}
+</style>
+<section id="inicio">
+  <div class="foto" role="img" aria-label="Mulher olhando para o celular, pensativa"></div>
+  <div class="w">
+    <h1>Você já pediu desculpa sem saber por quê?</h1>
+    <p>Responda a 8 perguntas sobre como as conversas costumam acontecer na sua relação e veja quais padrões merecem atenção.</p>
+    <button class="btn" id="comecar">Fazer o teste gratuito</button>
+    <p class="fina">Leva cerca de 2 minutos. Suas respostas não são salvas nem enviadas. Conteúdo educativo, não é diagnóstico.</p>
+  </div>
+</section>
+
+<style>
+#quiz .w{max-width:680px;padding-block:26px 60px;display:grid;gap:20px}
+.barra{height:8px;border-radius:8px;background:#ffffff26;overflow:hidden}.barra i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.linha{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:15px}
+#voltar{min-height:44px;padding:0 14px 0 0;background:none;border:0;color:var(--cream);font:600 15px Montserrat,sans-serif;text-decoration:underline;cursor:pointer}
+#pergunta{font-size:clamp(27px,5.4vw,38px);outline:0}
+#opcoes{display:grid;gap:12px}
+#opcoes button{min-height:66px;padding:16px 20px;border:2px solid transparent;border-radius:14px;background:var(--cream);color:var(--ink);font:600 17px/1.35 Montserrat,sans-serif;text-align:left;cursor:pointer}
+#opcoes button:hover,#opcoes .sim{border-color:var(--gold);background:var(--rose)}
+</style>
+<section id="quiz" hidden>
+  <div class="w">
+    <div class="barra"><i id="prog"></i></div>
+    <div class="linha"><button id="voltar">Voltar</button><span id="conta" aria-live="polite"></span></div>
+    <h2 id="pergunta" tabindex="-1"></h2>
+    <div id="opcoes"></div>
+  </div>
+</section>
+
+<style>
+#resultado{background:var(--cream);color:var(--ink)}
+#resultado .w{max-width:860px;padding-block:40px 48px;display:grid;gap:22px}
+#resultado h2{color:var(--plum);outline:0}
+.sit{display:grid;gap:14px}
+.sit article{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center;background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 0 #e8d6d6}
+.sit img{border-radius:8px}.sit h3{color:var(--wine);margin-bottom:6px}.sit p{font-size:16px}
+.ajuda{background:var(--wine);color:var(--cream);border-radius:16px;padding:20px 22px;display:grid;gap:8px}
+.ajuda a{color:#ffe1a8;font-weight:700}
+</style>
+<section id="resultado" hidden>
+  <div class="w">
+    <h2 id="rtit" tabindex="-1"></h2>
+    <p id="rtxt"></p>
+    <div class="ajuda" id="medo" hidden><h3>Sua segurança vem primeiro</h3><p>Você marcou que sente medo da reação. Você pode conversar com alguém agora: <a href="tel:180">Ligue 180</a>, gratuito, 24 horas. Em perigo imediato, <a href="tel:190">190</a>.</p></div>
+    <div class="sit" id="sits"></div>
+    <p class="fina" style="color:#6b4a55">Este resultado resume as suas respostas. Ele não diz o que é a sua relação e não é diagnóstico.</p>
+    <button class="btn" id="irvideo">Ver o vídeo com o próximo passo</button>
+  </div>
+</section>
+
+<style>
+#video .w{padding-block:36px 48px;display:grid;gap:18px;justify-items:center;text-align:center}
+#video h2{font-size:clamp(27px,5vw,38px);outline:0}
+.tela{position:relative;width:min(100%,400px,calc((100vh - 260px)*.5625));min-width:250px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--deep)}
+.tela video{width:100%;height:100%;display:block;object-fit:cover}
+#som{position:absolute;top:14px;left:50%;transform:translateX(-50%);min-height:48px;padding:0 20px;border:0;border-radius:24px;background:var(--gold);color:#2e0b1c;font:700 16px Montserrat,sans-serif;white-space:nowrap;cursor:pointer}
+.ctl{display:flex;gap:10px;align-items:center;width:min(100%,400px)}
+.ctl button{min-height:44px;padding:0 16px;border:1px solid #ffffff55;border-radius:10px;background:none;color:var(--cream);font:600 15px Montserrat,sans-serif;cursor:pointer}
+.ctl .barra{flex:1}
+</style>
+<section id="video" hidden>
+  <div class="w">
+    <h2 tabindex="-1">Reconhecer um padrão não te obriga a nada</h2>
+    <div class="tela"><video id="vsl" playsinline preload="metadata" poster="img/poster.jpg" src="vsl.mp4"></video><button id="som">Ativar som</button></div>
+    <div class="ctl"><button id="play">Pausar</button><div class="barra"><i id="vprog"></i></div><button id="volta10">Voltar 10s</button></div>
+    <p class="fina" id="aviso">O vídeo tem 2min40 e legendas. No final, o material e o preço aparecem logo abaixo.</p>
+  </div>
+</section>
+
+<div id="oferta" hidden>
+<style>
+#compra{background:var(--deep)}
+#compra .w{padding-block:44px;display:grid;gap:30px;align-items:center}
+#compra img{width:min(68vw,330px);margin:auto;border-radius:10px;box-shadow:0 22px 50px #0008}
+#compra .tx{display:grid;gap:16px}
+.preco{font:700 clamp(64px,14vw,92px)/1 var(--serif);font-variant-numeric:lining-nums;color:var(--gold)}
+.falta{background:var(--cream);color:var(--ink);border-radius:10px;padding:12px 16px;font-size:15px;max-width:440px}
+@media(min-width:820px){#compra .w{grid-template-columns:.8fr 1fr}}
+</style>
+<section id="compra"><div class="w">
+  <img src="img/capa.webp" alt="Capa do guia Livre-se do Relacionamento Tóxico" width="760" height="1075">
+  <div class="tx">
+    <h2 id="otit" tabindex="-1" style="outline:0">Livre-se do Relacionamento Tóxico</h2>
+    <p>30 fichas e um plano de 15 dias para reconhecer o controle, colocar limites e planejar seus próximos passos.</p>
+    <div class="preco">R$ 47</div>
+    <p>Pagamento único, sem mensalidade. PDF de 48 páginas para ler no celular.</p>
+    <a class="btn compra" href="#compra">Quero as fichas e o plano por R$ 47</a>
+    <p class="falta" role="status" hidden>O link de pagamento ainda não foi colocado nesta página.</p>
+  </div>
+</div></section>
+
+<style>
+#sozinha{background:var(--wine);padding-block:48px}#sozinha .w{display:grid;gap:22px}
+#sozinha ul{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+#sozinha li{display:grid;gap:8px;align-content:start}#sozinha strong{font:700 clamp(46px,9vw,62px)/1 var(--serif);font-variant-numeric:lining-nums;color:#f0cd92}
+#sozinha a{color:#f0cd92}
+@media(min-width:820px){#sozinha ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}
+</style>
+<section id="sozinha"><div class="w">
+  <h2>Você não é a única</h2>
+  <p>Cada uma destas situações já foi vivida por cerca de 3 em cada 10 brasileiras, com o parceiro ou ex-parceiro.</p>
+  <ul>
+    <li><strong>31,6%</strong><div class="barra"><i style="width:31.6%"></i></div><p>foram menosprezadas repetidamente, a ponto de se sentirem inúteis</p></li>
+    <li><strong>29,5%</strong><div class="barra"><i style="width:29.5%"></i></div><p>tiveram uma decisão tomada por elas quando queriam decidir</p></li>
+    <li><strong>29,1%</strong><div class="barra"><i style="width:29.1%"></i></div><p>tiveram o celular ou computador checado contra a vontade</p></li>
+  </ul>
+  <p class="fina">Fonte: <a href="https://forumseguranca.org.br/publicacoes/visivel-e-invisivel-5ed/" rel="noreferrer">Visível e Invisível, 5ª edição, 2025</a>, Fórum Brasileiro de Segurança Pública e Datafolha. Mulheres de 16 anos ou mais, ao longo da vida. Margem de erro de 3 pontos. A pesquisa não tem relação com este guia.</p>
+</div></section>
+
+<style>
+#dentro{background:var(--cream);color:var(--ink);padding-block:48px}
+#dentro h2{color:var(--plum)}#dentro .w{display:grid;gap:14px}
+.fila{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(18px,calc((100vw - 1080px)/2 + 4vw)) 24px;scroll-padding-inline:max(18px,4vw)}
+.fila figure{flex:0 0 min(74vw,300px);margin:0;scroll-snap-align:start}
+.fila img{border-radius:10px;box-shadow:0 8px 22px #42122833}
+.fila figcaption{margin-top:12px;font-size:15px;font-weight:600}
+.setas{display:flex;gap:10px}.setas button{width:52px;height:48px;border:0;border-radius:10px;background:var(--wine);color:#fff;font-size:22px;cursor:pointer}
+</style>
+<section id="dentro">
+  <div class="w"><h2>Veja o material antes de decidir</h2><p>Estas são páginas reais do guia. Cada ficha parte de uma conversa do dia a dia e mostra o que observar, como responder quando for seguro, o que evitar e um exercício.</p>
+  <div class="setas"><button id="ant" aria-label="Página anterior">←</button><button id="prox" aria-label="Próxima página">→</button></div></div>
+  <div class="fila" id="fila" tabindex="0" aria-label="Páginas do guia"></div>
+</section>
+
+<style>
+#depo{background:var(--rose);color:var(--ink);padding-block:48px}#depo h2{color:var(--plum)}
+#depos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:22px}
+#depos blockquote{margin:0;background:#fff;border-radius:16px;padding:20px}#depos cite{display:block;margin-top:12px;font-style:normal;font-weight:700;color:var(--wine)}
+</style>
+<!-- Depoimentos: a seção só aparece quando a lista DEPOIMENTOS, no script, tiver relatos reais e autorizados. -->
+<section id="depo" hidden><div class="w"><h2>O que dizem as leitoras</h2><div id="depos"></div></div></section>
+
+<style>
+#plano{padding-block:48px}#plano .w{display:grid;gap:22px}
+#plano ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#plano li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 18px;align-items:center;background:var(--wine);border-radius:14px;padding:16px 20px}
+#plano b{font:700 21px/1.15 var(--serif);font-variant-numeric:lining-nums;color:#f0cd92;grid-row:span 2}#plano h3{font-size:21px}#plano li p{font-size:16px}
+@media(min-width:820px){#plano ol{grid-template-columns:repeat(5,minmax(0,1fr))}#plano li{display:block;padding:20px 16px}#plano b{display:block;margin-bottom:12px}#plano li p{margin-top:8px;font-size:15px}}
+</style>
+<section id="plano"><div class="w">
+  <h2>Um exercício por dia, em cinco fases</h2>
+  <ol>
+    <li><b>Dias 1 a 3</b><h3>Reconhecer</h3><p>Mapear as situações e encontrar o que se repete.</p></li>
+    <li><b>Dias 4 a 6</b><h3>Limites</h3><p>Definir seus inegociáveis e treinar uma frase curta.</p></li>
+    <li><b>Dias 7 a 9</b><h3>Autonomia</h3><p>Retomar gostos, documentos, dinheiro e decisões.</p></li>
+    <li><b>Dias 10 a 12</b><h3>Rede de apoio</h3><p>Mapear pessoas de confiança e serviços de ajuda.</p></li>
+    <li><b>Dias 13 a 15</b><h3>Próximos passos</h3><p>Montar um plano de segurança e escolher o que vem depois.</p></li>
+  </ol>
+</div></section>
+
+<style>
+#duvidas{background:var(--cream);color:var(--ink);padding-block:48px}#duvidas .w{max-width:860px}#duvidas h2{color:var(--plum);margin-bottom:18px}
+#duvidas details{border-bottom:1px solid #d9c2c5}#duvidas summary{min-height:56px;padding:16px 0;font-weight:700;cursor:pointer}#duvidas details p{padding-bottom:18px;max-width:66ch}
+#fim{background:var(--deep)}#fim .w{padding-block:48px;display:grid;gap:18px;justify-items:center;text-align:center}
+</style>
+<section id="duvidas"><div class="w">
+  <h2>Antes de comprar</h2>
+  <details open><summary>Isso substitui terapia?</summary><p>Não. É um material de reflexão e apoio. Ele não faz diagnóstico e não substitui acompanhamento psicológico, jurídico ou médico.</p></details>
+  <details><summary>Preciso terminar para usar?</summary><p>Não. O material não diz o que você deve fazer. Ele ajuda a enxergar o que acontece, e a decisão continua sendo sua, no seu tempo.</p></details>
+  <details><summary>E se alguém olhar meu celular?</summary><p>Pense nisso antes de comprar: o nome do guia aparece na capa e nas páginas. Se houver risco, use um e-mail e um aparelho a que só você tenha acesso, ou guarde o arquivo com alguém de confiança.</p></details>
+  <details><summary>Preciso imprimir?</summary><p>Não. Você pode ler no celular e responder aos exercícios em um caderno guardado em lugar seguro.</p></details>
+</div></section>
+<section id="fim"><div class="w">
+  <h2>Se fizer sentido para você, comece hoje</h2>
+  <p>E se ainda não for a hora, tudo bem.</p>
+  <a class="btn compra" href="#compra">Quero as fichas e o plano por R$ 47</a>
+  <p class="falta" role="status" hidden>O link de pagamento ainda não foi colocado nesta página.</p>
+</div></section>
+</div>
+</main>
+
+<style>
+footer{background:var(--deep);border-top:1px solid #ffffff22;font-size:15px}footer .w{padding-block:26px 34px;display:grid;gap:6px}footer a{color:#f0cd92;font-weight:700}
+</style>
+<footer><div class="w"><p>Em perigo, ligue <a href="tel:190">190</a>. Para orientação, <a href="tel:180">Ligue 180</a> (gratuito, 24h).</p><p>Material educativo de reflexão. Não substitui acompanhamento profissional.</p></div></footer>
+
+<script>
+{
+// ===== PREENCHER =====
+const CHECKOUT_URL = '';   // link de pagamento (Hotmart, Kiwify, etc.)
+const DEPOIMENTOS = [];    // só relatos reais e autorizados: {texto:'...', nome:'M., 34 anos'}
+const REVELA = 148.4;      // segundo do vídeo em que a oferta aparece ("toque no botão aqui embaixo")
+// =====================
+const $=i=>document.getElementById(i);
+// cada opção: [texto, ficha apontada ou 0]
+const Q=[
+['Em um desacordo, o que costuma acontecer com os fatos?',[['São ouvidos',0],['Mudam de versão',1],['Viram discussão, e eu duvido do que lembro',1]]],
+['Quando você aponta um incômodo, o que vem depois?',[['Uma escuta',0],['Uma justificativa',0],['Uma acusação contra mim',2]]],
+['Como a conversa costuma terminar?',[['Com acordo',0],['Em outro assunto',20],['Em silêncio, às vezes por dias',3]]],
+['Quando você combina algo com amigas ou com a família, o que acontece?',[['Fica tudo bem',0],['Surge um clima ruim antes ou depois',7],['Acabo desistindo de ir',7]]],
+['E o seu celular, sua localização e seus horários?',[['Cada um tem sua privacidade',0],['Preciso explicar cada atraso',16],['Preciso mostrar o celular ou dar minhas senhas',9]]],
+['Quem decide sobre suas roupas e seu dinheiro?',[['Eu decido',0],['Troco de roupa para evitar briga',10],['Preciso pedir ou prestar contas do que gasto',6]]],
+['Depois de um conflito, o que costuma se repetir?',[['Conversa e mudança de atitude',0],['Promessas, e depois a mesma briga',11],['O carinho só volta quando eu cedo',25]]],
+['Quando você precisa dizer não, como se sente?',[['À vontade',0],['Calculo o humor dele antes de falar',23],['Com medo da reação',15]]]];
+const F={
+1:['Gaslighting','A negação se repete e faz você duvidar da própria percepção ou assumir culpa.'],
+2:['Inversão de culpa','Você apresenta um incômodo e o foco muda para os seus defeitos.'],
+3:['Silêncio punitivo','O silêncio é usado repetidamente para punir ou forçar um pedido de desculpas.'],
+6:['Controle financeiro','A outra pessoa decide sozinha o que você pode gastar e exige prestação de contas.'],
+7:['Isolamento','Críticas e brigas aparecem perto dos encontros, e aos poucos você para de ir.'],
+9:['Invasão de privacidade','Senhas e mensagens são cobradas como prova de confiança.'],
+10:['Ciúme como controle','Regras sobre roupas e horários são apresentadas como prova de amor.'],
+11:['Ciclo de promessas','Depois de cada episódio tudo melhora, e então o mesmo comportamento volta.'],
+15:['Ameaça velada','Não há ameaça direta, mas há medo do que pode acontecer.'],
+16:['Controle de horários','Cada atraso vira interrogatório, e sair de casa passa a dar ansiedade.'],
+20:['Recusa ao diálogo','Assuntos importantes nunca encontram hora para serem discutidos.'],
+23:['Culpa pelo humor do outro','Você vive tentando agradar para evitar o mau humor da outra pessoa.'],
+25:['Punição com afeto','O carinho aparece quando você cede e some quando você discorda.']};
+const ORD=[15,1,2,3,9,6,7,25,11,10,16,23,20];
+let S={v:'inicio',i:0,r:[],max:0,of:false};
+const telas=['inicio','quiz','resultado','video'];
+function ver(v,foco){S.v=v;telas.forEach(t=>$(t).hidden=t!==v);$('oferta').hidden=!(v==='video'&&S.of);if(v!=='video')$('vsl').pause();scrollTo(0,0);if(foco)$(v).querySelector('[tabindex="-1"]')?.focus({preventScroll:true})}
+function perg(){const [t,o]=Q[S.i];$('pergunta').textContent=t;$('conta').textContent=`Pergunta ${S.i+1} de ${Q.length}`;$('prog').style.width=S.i/Q.length*100+'%';
+ $('opcoes').innerHTML=o.map((x,k)=>`<button data-k="${k}" class="${S.r[S.i]===k?'sim':''}">${x[0]}</button>`).join('')}
+let trava=false;
+$('opcoes').onclick=e=>{const b=e.target.closest('button');if(!b||trava)return;trava=true;S.r[S.i]=+b.dataset.k;b.classList.add('sim');$('prog').style.width=(S.i+1)/Q.length*100+'%';
+ setTimeout(()=>{trava=false;if(S.i<Q.length-1){S.i++;perg();$('pergunta').focus({preventScroll:true});scrollTo(0,0)}else{result();ver('resultado',1)}},260)};
+$('voltar').onclick=()=>{if(trava)return;if(S.i){S.i--;perg()}else ver('inicio')};
+$('comecar').onclick=()=>{S.i=0;S.r=[];perg();ver('quiz',1)};
+function result(){const ap=[...new Set(S.r.map((k,i)=>Q[i][1][k][1]).filter(Boolean))].sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b)),top=ap.slice(0,3),n=ap.length;
+ $('rtit').textContent=n?(n===1?'Uma situação merece a sua atenção':n<=3?`${n} situações merecem a sua atenção`:`${n} situações apareceram nas suas respostas`):'Suas respostas não apontaram um padrão de controle';
+ $('rtxt').textContent=n?(n>3?'Estas são as três primeiras para olhar com calma. ':'')+'Uma conversa difícil pode acontecer em qualquer relação. O que merece atenção é o que se repete.':'Pelo que você respondeu, as conversas costumam ter escuta e espaço para você. Talvez este guia não seja o que você precisa agora. Se algo ainda incomoda, o vídeo mostra que situações ele aborda.';
+ $('irvideo').textContent=n?'Ver o vídeo com o próximo passo':'Ver o vídeo mesmo assim';
+ $('medo').hidden=S.r[7]!==2;
+ $('sits').innerHTML=top.map(f=>`<article><img src="img/f${String(f).padStart(2,'0')}.webp" width="560" height="792" alt="Ficha ${f} do guia"><div><h3>${F[f][0]}</h3><p>${F[f][1]}</p></div></article>`).join('')}
+// vídeo
+const v=$('vsl');
+function lab(){$('play').textContent=v.paused?(v.ended?'Rever':'Continuar'):'Pausar';$('som').hidden=!v.muted}
+function toca(){v.play().catch(()=>{v.muted=true;v.play().catch(()=>{}).finally(lab)}).finally(lab)}
+$('irvideo').onclick=()=>{ver('video',1);v.muted=true;toca()};
+$('som').onclick=()=>{v.muted=false;if(S.max<20)v.currentTime=0;toca()};
+$('play').onclick=()=>{v.paused?toca():v.pause();lab()};
+v.onclick=()=>$('play').click();
+$('volta10').onclick=()=>{v.currentTime=Math.max(0,v.currentTime-10)};
+v.onplay=v.onpause=v.onended=v.onvolumechange=lab;
+function libera(){if(S.of)return;S.of=true;$('oferta').hidden=S.v!=='video';$('aviso').textContent='O material e o preço estão logo abaixo.'}
+v.addEventListener('timeupdate',()=>{S.max=Math.max(S.max,v.currentTime);$('vprog').style.width=v.currentTime/(v.duration||160)*100+'%';if(v.currentTime>=REVELA)libera()});
+v.addEventListener('ended',libera);v.addEventListener('error',()=>{$('aviso').textContent='O vídeo não carregou. O material está logo abaixo.';libera();$('aviso').textContent='O vídeo não carregou. O material e o preço estão logo abaixo.'});
+// oferta
+const PG=[['f02','Ficha 02: inversão de culpa'],['f01','Ficha 01: gaslighting'],['f03','Ficha 03: silêncio punitivo'],['f07','Ficha 07: isolamento'],['f11','Ficha 11: ciclo de promessas'],['f06','Ficha 06: controle financeiro'],['f30','Ficha 30: dúvida sobre sair'],['d01','Plano, dia 1: mapa das situações'],['d04','Plano, dia 4: seus inegociáveis'],['d10','Plano, dia 10: mapa de pessoas']];
+$('fila').innerHTML=PG.map(p=>`<figure><img src="img/${p[0]}.webp" loading="lazy" width="560" height="792" alt="${p[1]}"><figcaption>${p[1]}</figcaption></figure>`).join('');
+const anda=d=>$('fila').scrollBy({left:d*($('fila').firstElementChild.offsetWidth+16),behavior:'smooth'});
+$('ant').onclick=()=>anda(-1);$('prox').onclick=()=>anda(1);
+$('fila').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();anda(d)}};
+document.querySelectorAll('.compra').forEach(a=>{if(CHECKOUT_URL)a.href=CHECKOUT_URL;else a.onclick=e=>{e.preventDefault();a.nextElementSibling.hidden=false}});
+for(const d of DEPOIMENTOS){const b=document.createElement('blockquote'),c=document.createElement('cite');b.textContent=d.texto;c.textContent=d.nome;b.append(c);$('depos').append(b);$('depo').hidden=false}
+// saída rápida: limpa a tela e, fora de um quadro, troca a página sem deixar "voltar"
+$('sair').onclick=e=>{v.pause();document.title='Google';document.querySelector('main').hidden=true;if(top===self){e.preventDefault();location.replace('https://www.google.com')}};
+// mantém o ponto do quiz se a página for atualizada durante o uso
+const hot=window.claude?.hot;hot?.snapshot(()=>S);
+const inicia=d=>{if(d&&d.v){S={...S,...d};if(S.v==='quiz')perg();if(S.r.length===Q.length)result();if(S.of)$('aviso').textContent='O material e o preço estão logo abaixo.';ver(S.v);if(S.v==='video'){v.muted=true;v.currentTime=S.max;lab()}}};
+hot?.ready?hot.ready(inicia):inicia(hot?.data);
+}
+</script>
+</body>
+</html>
