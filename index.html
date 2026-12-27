@@ -217,7 +217,7 @@ footer{background:var(--deep);border-top:1px solid #ffffff22;font-size:15px}foot
 <script>
 {
 // ===== PREENCHER =====
-const CHECKOUT_URL = '';   // link de pagamento (Hotmart, Kiwify, etc.)
+const CHECKOUT_URL = 'https://pay.wiapy.com/6b318fa06b84b5c3811ba720';   // link de pagamento (Wiapy)
 const DEPOIMENTOS = [];    // só relatos reais e autorizados: {texto:'...', nome:'M., 34 anos'}
 const REVELA = 148.4;      // segundo do vídeo em que a oferta aparece ("toque no botão aqui embaixo")
 // =====================
@@ -282,7 +282,7 @@ $('fila').innerHTML=PG.map(p=>`<figure><img src="img/${p[0]}.webp" loading="lazy
 const anda=d=>$('fila').scrollBy({left:d*($('fila').firstElementChild.offsetWidth+16),behavior:'smooth'});
 $('ant').onclick=()=>anda(-1);$('prox').onclick=()=>anda(1);
 $('fila').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();anda(d)}};
-document.querySelectorAll('.compra').forEach(a=>{if(CHECKOUT_URL)a.href=CHECKOUT_URL;else a.onclick=e=>{e.preventDefault();a.nextElementSibling.hidden=false}});
+document.querySelectorAll('.compra').forEach(a=>{if(CHECKOUT_URL)a.href=CHECKOUT_URL+location.search;else a.onclick=e=>{e.preventDefault();a.nextElementSibling.hidden=false}});
 for(const d of DEPOIMENTOS){const b=document.createElement('blockquote'),c=document.createElement('cite');b.textContent=d.texto;c.textContent=d.nome;b.append(c);$('depos').append(b);$('depo').hidden=false}
 // saída rápida: limpa a tela e, fora de um quadro, troca a página sem deixar "voltar"
 $('sair').onclick=e=>{v.pause();document.title='Google';document.querySelector('main').hidden=true;if(top===self){e.preventDefault();location.replace('https://www.google.com')}};
