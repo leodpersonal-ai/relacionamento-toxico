@@ -1,5 +1,6 @@
 Options -Indexes
 DirectoryIndex index.html
+RewriteEngine On
 RedirectMatch 404 /\.git
 RedirectMatch 404 /README\.md$
 AddType video/mp4 .mp4
