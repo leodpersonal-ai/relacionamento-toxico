@@ -22,6 +22,19 @@ p{margin:0}img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+// Pixel da UTMify (Manual de Conductas). So roda no endereco oficial.
+if(location.hostname==='relacionamentotoxico.nexosdigitalpro.online'){
+  // Desliga a captura automatica do Meta (texto de botoes): as respostas do quiz nao podem sair da pagina.
+  const f=window.fbq=function(){const a=[].slice.call(arguments);if(a[0]==='init')envia(['set','autoConfig',false,a[1]]);envia(a)};
+  const envia=a=>f.callMethod?f.callMethod.apply(f,a):f.queue.push(a);
+  window._fbq=f;f.push=f;f.loaded=true;f.version='2.0';f.queue=[];
+  const js=u=>{const e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e)};
+  js('https://connect.facebook.net/en_US/fbevents.js');
+  window.pixelId='6b28cce1c466614329504958';
+  js('https://cdn.utmify.com.br/scripts/pixel/pixel.js');
+}
+</script>
 </head>
 <body>
 
@@ -84,7 +97,7 @@ p{margin:0}img{max-width:100%;height:auto;display:block}
     <div class="ajuda" id="medo" hidden><h3>Sua segurança vem primeiro</h3><p>Você marcou que sente medo da reação. Você pode conversar com alguém agora: <a href="tel:180">Ligue 180</a>, gratuito, 24 horas. Em perigo imediato, <a href="tel:190">190</a>.</p></div>
     <div class="sit" id="sits"></div>
     <p class="fina" style="color:#6b4a55">Este resultado resume as suas respostas. Ele não diz o que é a sua relação e não é diagnóstico.</p>
-    <button class="btn" id="irvideo">Ver o vídeo com o próximo passo</button>
+    <button class="btn" id="irvideo">Ver o vídeo sobre o meu resultado</button>
   </div>
 </section>
 
@@ -260,7 +273,7 @@ $('comecar').onclick=()=>{S.i=0;S.r=[];perg();ver('quiz',1)};
 function result(){const ap=[...new Set(S.r.map((k,i)=>Q[i][1][k][1]).filter(Boolean))].sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b)),top=ap.slice(0,3),n=ap.length;
  $('rtit').textContent=n?(n===1?'Uma situação merece a sua atenção':n<=3?`${n} situações merecem a sua atenção`:`${n} situações apareceram nas suas respostas`):'Suas respostas não apontaram um padrão de controle';
  $('rtxt').textContent=n?(n>3?'Estas são as três primeiras para olhar com calma. ':'')+'Uma conversa difícil pode acontecer em qualquer relação. O que merece atenção é o que se repete.':'Pelo que você respondeu, as conversas costumam ter escuta e espaço para você. Talvez este guia não seja o que você precisa agora. Se algo ainda incomoda, o vídeo mostra que situações ele aborda.';
- $('irvideo').textContent=n?'Ver o vídeo com o próximo passo':'Ver o vídeo mesmo assim';
+ $('irvideo').textContent=n?'Ver o vídeo sobre o meu resultado':'Ver o vídeo mesmo assim';
  $('medo').hidden=S.r[7]!==2;
  $('sits').innerHTML=top.map(f=>`<article><img src="img/f${String(f).padStart(2,'0')}.webp" width="560" height="792" alt="Ficha ${f} do guia"><div><h3>${F[f][0]}</h3><p>${F[f][1]}</p></div></article>`).join('')}
 // vídeo
