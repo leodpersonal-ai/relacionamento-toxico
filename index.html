@@ -23,7 +23,7 @@ p{margin:0}img{max-width:100%;height:auto;display:block}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>
-// Pixel da UTMify (Manual de Conductas). So roda no endereco oficial.
+// Pixel da UTMify (pixel novo). So roda no endereco oficial.
 if(location.hostname==='relacionamentotoxico.nexosdigitalpro.online'){
   // Desliga a captura automatica do Meta (texto de botoes): as respostas do quiz nao podem sair da pagina.
   const f=window.fbq=function(){const a=[].slice.call(arguments);if(a[0]==='init')envia(['set','autoConfig',false,a[1]]);envia(a)};
@@ -31,7 +31,7 @@ if(location.hostname==='relacionamentotoxico.nexosdigitalpro.online'){
   window._fbq=f;f.push=f;f.loaded=true;f.version='2.0';f.queue=[];
   const js=u=>{const e=document.createElement('script');e.async=true;e.src=u;document.head.appendChild(e)};
   js('https://connect.facebook.net/en_US/fbevents.js');
-  window.pixelId='6b28cce1c466614329504958';
+  window.pixelId='6b28cd2b974e36347a5a4e4c';
   js('https://cdn.utmify.com.br/scripts/pixel/pixel.js');
 }
 </script>
