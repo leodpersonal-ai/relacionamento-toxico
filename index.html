@@ -177,11 +177,27 @@ if(location.hostname==='relacionamentotoxico.nexosdigitalpro.online'){
 
 <style>
 #depo{background:var(--rose);color:var(--ink);padding-block:48px}#depo h2{color:var(--plum)}
-#depos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:22px}
-#depos blockquote{margin:0;background:#fff;border-radius:16px;padding:20px}#depos cite{display:block;margin-top:12px;font-style:normal;font-weight:700;color:var(--wine)}
+#depo .w{display:grid;gap:14px}
+#depo .fina{color:#6b4a55}
+#depos{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:14px;padding:0 max(18px,calc((100vw - 1080px)/2 + 4vw)) 20px;scroll-padding-inline:max(18px,4vw);scrollbar-color:var(--wine) transparent}
+#depos figure{flex:0 0 min(86vw,420px);margin:0;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 5px 16px #42122820}
+#depos img{width:100%;height:auto;display:block}
 </style>
-<!-- Depoimentos: a seção só aparece quando a lista DEPOIMENTOS, no script, tiver relatos reais e autorizados. -->
-<section id="depo" hidden><div class="w"><h2>O que dizem as leitoras</h2><div id="depos"></div></div></section>
+<section id="depo" aria-labelledby="depo-titulo">
+  <div class="w">
+    <h2 id="depo-titulo">O que dizem as leitoras</h2>
+    <p>Relatos compartilhados com autorização, com as identidades preservadas.</p>
+    <div class="setas"><button id="depo-ant" type="button" aria-label="Depoimento anterior">←</button><button id="depo-prox" type="button" aria-label="Próximo depoimento">→</button></div>
+  </div>
+  <div id="depos" tabindex="0" aria-label="Carrossel de cinco depoimentos">
+    <figure><img src="img/depoimento-01.webp" width="720" height="479" loading="lazy" alt="Relato de leitora sobre identificar o ciclo de promessas com a ficha 11."></figure>
+    <figure><img src="img/depoimento-02.webp" width="720" height="633" loading="lazy" alt="Relato de leitora sobre a ficha 01 de gaslighting e registrar o que aconteceu."></figure>
+    <figure><img src="img/depoimento-03.webp" width="720" height="457" loading="lazy" alt="Relato de leitora sobre organizar as contas e senhas com a ficha 06 de controle financeiro."></figure>
+    <figure><img src="img/depoimento-04.webp" width="720" height="442" loading="lazy" alt="Relato de leitora sobre reconhecer o silêncio punitivo com a ficha 03."></figure>
+    <figure><img src="img/depoimento-05.webp" width="720" height="483" loading="lazy" alt="Relato de leitora sobre organizar documentos e buscar apoio com a ficha 30."></figure>
+  </div>
+  <div class="w"><p class="fina">Experiências individuais. Cada pessoa vive uma situação diferente.</p></div>
+</section>
 
 <style>
 #plano{padding-block:48px}#plano .w{display:grid;gap:22px}
@@ -231,7 +247,6 @@ footer{background:var(--deep);border-top:1px solid #ffffff22;font-size:15px}foot
 {
 // ===== PREENCHER =====
 const CHECKOUT_URL = 'https://pay.wiapy.com/6b318fa06b84b5c3811ba720';   // link de pagamento (Wiapy)
-const DEPOIMENTOS = [];    // só relatos reais e autorizados: {texto:'...', nome:'M., 34 anos'}
 const REVELA = 148.4;      // segundo do vídeo em que a oferta aparece ("toque no botão aqui embaixo")
 // =====================
 const $=i=>document.getElementById(i);
@@ -296,7 +311,9 @@ const anda=d=>$('fila').scrollBy({left:d*($('fila').firstElementChild.offsetWidt
 $('ant').onclick=()=>anda(-1);$('prox').onclick=()=>anda(1);
 $('fila').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();anda(d)}};
 document.querySelectorAll('.compra').forEach(a=>{if(CHECKOUT_URL)a.href=CHECKOUT_URL+location.search;else a.onclick=e=>{e.preventDefault();a.nextElementSibling.hidden=false}});
-for(const d of DEPOIMENTOS){const b=document.createElement('blockquote'),c=document.createElement('cite');b.textContent=d.texto;c.textContent=d.nome;b.append(c);$('depos').append(b);$('depo').hidden=false}
+const andaDepo=d=>$('depos').scrollBy({left:d*($('depos').firstElementChild.offsetWidth+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+$('depo-ant').onclick=()=>andaDepo(-1);$('depo-prox').onclick=()=>andaDepo(1);
+$('depos').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();andaDepo(d)}};
 // saída rápida: limpa a tela e, fora de um quadro, troca a página sem deixar "voltar"
 $('sair').onclick=e=>{v.pause();document.title='Google';document.querySelector('main').hidden=true;if(top===self){e.preventDefault();location.replace('https://www.google.com')}};
 // mantém o ponto do quiz se a página for atualizada durante o uso
